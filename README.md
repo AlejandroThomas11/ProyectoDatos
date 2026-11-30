@@ -104,9 +104,9 @@ El rendimiento se ha evaluado mediante accuracy y F1-macro. Esta segunda métric
 
 ### 3.1. Modelo de referencia
 
-En primer lugar, se estableció un modelo de referencia que asigna siempre la categoría más frecuente del conjunto de entrenamiento.
+En primer lugar, se estableció un modelo de referencia que asigna siempre la categoría más frecuente del conjunto de entrenamiento (*biological sciences*). En el conjunto de validación obtuvo un **accuracy del 10,83 %** y un **F1-macro de 0,0050**.
 
-Este modelo permite comprobar si las técnicas utilizadas ofrecen una mejora respecto a una estrategia sencilla que no tiene en cuenta el contenido de los resúmenes.
+Este resultado permite comprobar cuánto mejoran los modelos entrenados respecto a una estrategia sencilla que no tiene en cuenta el contenido de los resúmenes.
 
 ### 3.2. TF-IDF y SVM lineal
 
@@ -134,7 +134,7 @@ Como segunda representación, se utilizó Word2Vec para obtener vectores que rep
 
 El modelo se entrenó con los textos procesados del conjunto de entrenamiento, utilizando vectores de 200 dimensiones, una ventana de contexto de 5 palabras, una frecuencia mínima de 5 apariciones y el algoritmo Skip-gram durante 5 épocas.
 
-Para representar cada proyecto, se calculó la media de los vectores de las palabras conocidas presentes en su resumen.
+Para representar cada proyecto, se calculó la media de los vectores de las palabras conocidas presentes en su resumen. Las palabras fuera de vocabulario (OOV) se omitieron; cuando un documento no contenía ninguna palabra con vector disponible, se utilizó un vector de ceros. En validación se detectó un documento en esta situación.
 
 A continuación, los vectores obtenidos se estandarizaron mediante `StandardScaler`, ajustado únicamente sobre el conjunto de entrenamiento.
 
@@ -266,11 +266,11 @@ Entre las confusiones más frecuentes se encuentran las relacionadas con ciencia
 
 ![Matriz de confusión del modelo TF-IDF + SVM en prueba](graficas/matriz_confusion_tfidf_test.png)
 
-Como análisis complementario, se muestran también las matrices de confusión correspondientes a la red neuronal entrenada en PyTorch y al modelo DistilBERT con fine-tuning. Estas figuras permiten examinar la distribución de aciertos y confusiones de ambos enfoques, utilizando las mismas categorías del conjunto de prueba. Su interpretación debe realizarse junto con las métricas de la tabla de resultados, dado que las diferencias en el número de proyectos por clase influyen en los recuentos de cada matriz.
+Como análisis complementario, se muestran también las matrices de confusión correspondientes a la red neuronal entrenada en PyTorch y al modelo DistilBERT con fine-tuning. **Estas dos matrices se obtuvieron sobre el conjunto de validación**, a diferencia de la matriz anterior de TF-IDF + SVM, que corresponde al conjunto de prueba. Todas emplean las mismas 39 categorías, pero sus recuentos deben interpretarse teniendo en cuenta el conjunto evaluado y el desequilibrio entre clases.
 
-![Matriz de confusión de la red neuronal PyTorch en prueba](graficas/matriz_confusion_red_pytorch.png)
+![Matriz de confusión de la red neuronal PyTorch en validación](graficas/matriz_confusion_red_pytorch.png)
 
-![Matriz de confusión de DistilBERT con fine-tuning en prueba](graficas/matriz_confusion_finetuning.png)
+![Matriz de confusión de DistilBERT con fine-tuning en validación](graficas/matriz_confusion_finetuning.png)
 
 ### 4.5. Análisis de incertidumbre
 
@@ -449,7 +449,7 @@ Las principales bibliotecas utilizadas son:
 - `gensim`: entrenamiento de Word2Vec.
 - `PyTorch`: implementación y entrenamiento de redes neuronales.
 - `transformers`, `datasets` y `accelerate`: modelos DistilBERT y fine-tuning.
-- `matplotlib` y `seaborn`: representación gráfica de resultados.
+- `matplotlib`: representación gráfica de resultados.
 - `scipy`, `joblib` y `wordcloud`: operaciones auxiliares, almacenamiento de modelos y visualización.
 
 El notebook contiene las instrucciones de instalación de las bibliotecas adicionales utilizadas durante el desarrollo.

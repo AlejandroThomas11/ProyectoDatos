@@ -458,7 +458,7 @@ Para los experimentos con DistilBERT, especialmente el fine-tuning, se recomiend
 
 ### 7.2. Archivos necesarios
 
-El código principal se encuentra en el notebook [`ProyectoDatos_v2.ipynb`](ProyectoDatos_v2.ipynb).
+El código principal se encuentra en el notebook [`ProyectoDatos_v3.ipynb`](ProyectoDatos_v3.ipynb).
 
 Los datos originales se proporcionan mediante el archivo `H2020.zip`, que contiene:
 

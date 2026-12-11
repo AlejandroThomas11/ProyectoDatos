@@ -168,7 +168,7 @@ Para el entrenamiento se utilizó la función de pérdida `CrossEntropyLoss` y e
 
 Inicialmente se entrenó durante 12 épocas y posteriormente se amplió el entrenamiento hasta completar 20. Después de cada época se evaluó el modelo utilizando el conjunto de validación y se guardaron los pesos cuando mejoraba el F1-macro.
 
-La mejor configuración se obtuvo en la época 12. Se conservaron sus pesos para realizar posteriormente la evaluación sobre el conjunto de prueba.
+La mejor configuración se obtuvo en la época 9, con un F1-macro de validación de 0,3095. Se conservaron sus pesos para realizar posteriormente la evaluación sobre el conjunto de prueba.
 
 ![Evolución del F1-macro de la red neuronal PyTorch](graficas/f1_red_pytorch.png)
 
@@ -216,23 +216,23 @@ Los resultados obtenidos fueron los siguientes:
 
 | Modelo | Accuracy validación | F1-macro validación | Accuracy prueba | F1-macro prueba |
 |---|---:|---:|---:|---:|
-| TF-IDF + SVM | 0,5371 | 0,4127 | 0,5281 | 0,4072 |
-| Word2Vec + SVM | 0,4627 | 0,2922 | 0,4407 | 0,2866 |
+| TF-IDF + SVM | 0,5356 | 0,4103 | 0,5298 | 0,4100 |
+| Word2Vec + SVM | 0,4627 | 0,2922 | 0,4410 | 0,2867 |
 | DistilBERT congelado + SVM | 0,4116 | 0,2601 | 0,3958 | 0,2453 |
-| DistilBERT + red PyTorch | 0,4557 | 0,3002 | 0,4432 | 0,2948 |
-| DistilBERT con fine-tuning | 0,5656 | 0,3256 | 0,5556 | 0,3149 |
+| DistilBERT + red PyTorch | 0,4576 | 0,3095 | 0,4479 | 0,3052 |
+| DistilBERT con fine-tuning | 0,5673 | 0,3288 | 0,5554 | 0,3161 |
 
 ![Comparación general de los modelos](graficas/comparacion_general_modelos.png)
 
 ### 4.2. Análisis de los resultados
 
-El modelo basado en TF-IDF y SVM lineal consiguió el mejor F1-macro, con un valor de 0,4072 en el conjunto de prueba. Esto indica que fue el modelo que ofreció un mejor equilibrio en la clasificación de las 39 categorías científicas.
+El modelo basado en TF-IDF y SVM lineal consiguió el mejor F1-macro, con un valor de 0,4100 en el conjunto de prueba. Esto indica que fue el modelo que ofreció un mejor equilibrio en la clasificación de las 39 categorías científicas.
 
-Por otro lado, DistilBERT con fine-tuning obtuvo el mayor accuracy, alcanzando un 55,56 % en prueba. Sin embargo, su F1-macro fue inferior al de TF-IDF, lo que indica que su mayor proporción global de aciertos no se tradujo en un mejor comportamiento equilibrado entre todas las categorías.
+Por otro lado, DistilBERT con fine-tuning obtuvo el mayor accuracy, alcanzando un 55,54 % en prueba. Sin embargo, su F1-macro fue inferior al de TF-IDF, lo que indica que su mayor proporción global de aciertos no se tradujo en un mejor comportamiento equilibrado entre todas las categorías.
 
-El modelo Word2Vec + SVM obtuvo resultados intermedios, con un F1-macro de 0,2866 en prueba. Por su parte, la representación mediante embeddings de DistilBERT congelado y SVM alcanzó un F1-macro de 0,2453.
+El modelo Word2Vec + SVM obtuvo resultados intermedios, con un F1-macro de 0,2867 en prueba. Por su parte, la representación mediante embeddings de DistilBERT congelado y SVM alcanzó un F1-macro de 0,2453.
 
-Al utilizar estos mismos embeddings como entrada de una red neuronal desarrollada con PyTorch, el F1-macro aumentó hasta 0,2948, superando al clasificador SVM basado en embeddings congelados.
+Al utilizar estos mismos embeddings como entrada de una red neuronal desarrollada con PyTorch, el F1-macro aumentó hasta 0,3052, superando al clasificador SVM basado en embeddings congelados.
 
 En conjunto, los resultados muestran que una representación tradicional como TF-IDF, combinada con un SVM lineal, puede resultar muy competitiva para esta tarea. También se observa que el fine-tuning de DistilBERT mejora el accuracy, aunque no consigue superar a TF-IDF en F1-macro.
 
@@ -240,7 +240,7 @@ En conjunto, los resultados muestran que una representación tradicional como TF
 
 Teniendo en cuenta que las categorías del conjunto de datos presentan diferentes frecuencias, se considera el F1-macro como la métrica principal para comparar los clasificadores.
 
-De acuerdo con los resultados de validación, se seleccionó TF-IDF + SVM como el modelo principal del proyecto. Su evaluación final sobre los 6.397 proyectos de prueba obtuvo un accuracy del 52,81 % y un F1-macro de 0,4072.
+De acuerdo con los resultados de validación, se seleccionó TF-IDF + SVM como el modelo principal del proyecto. Su evaluación final sobre los 6.397 proyectos de prueba obtuvo un accuracy del 52,98 % y un F1-macro de 0,4100.
 
 No obstante, el fine-tuning de DistilBERT se mantiene como una alternativa destacable por conseguir el mayor porcentaje global de clasificaciones correctas.
 
@@ -248,7 +248,7 @@ No obstante, el fine-tuning de DistilBERT se mantiene como una alternativa desta
 
 Para estudiar los errores de clasificación, se calculó la matriz de confusión del modelo TF-IDF + SVM sobre el conjunto de prueba.
 
-De los 6.397 proyectos evaluados, el modelo clasificó correctamente 3.378 y cometió 3.019 errores.
+De los 6.397 proyectos evaluados, el modelo clasificó correctamente 3.389 y cometió 3.008 errores.
 
 Aprovechando la estructura jerárquica de EuroSciVoc, se analizaron estos errores para comprobar si las categorías confundidas pertenecían a la misma rama científica de primer nivel.
 
@@ -256,9 +256,9 @@ Los resultados fueron los siguientes:
 
 | Tipo de error | Proyectos | Porcentaje |
 |---|---:|---:|
-| Categorías de la misma rama | 998 | 33,06 % |
-| Categorías de ramas diferentes | 2.021 | 66,94 % |
-| **Total** | **3.019** | **100 %** |
+| Categorías de la misma rama | 997 | 33,14 % |
+| Categorías de ramas diferentes | 2.011 | 66,86 % |
+| **Total** | **3.008** | **100 %** |
 
 Estos resultados indican que aproximadamente un tercio de los errores se produce entre categorías que comparten una misma área científica general, mientras que los restantes corresponden a confusiones entre áreas diferentes.
 
@@ -280,14 +280,14 @@ Para el modelo TF-IDF + SVM se obtuvieron los siguientes resultados:
 
 | Métrica | Valor | Intervalo bootstrap del 95 % |
 |---|---:|---|
-| Accuracy | 0,5281 | [0,5152; 0,5399] |
-| F1-macro | 0,4072 | [0,3857; 0,4255] |
+| Accuracy | 0,5298 | [0,5168; 0,5417] |
+| F1-macro | 0,4100 | [0,3879; 0,4273] |
 
 Además, se realizó una comparación bootstrap pareada entre TF-IDF + SVM y DistilBERT con fine-tuning.
 
-La diferencia de F1-macro fue de 0,0923 a favor de TF-IDF, con un intervalo del 95 % de [0,0707; 0,1113]. Como el intervalo no incluye el cero, los resultados proporcionan evidencia de una diferencia favorable a TF-IDF.
+La diferencia de F1-macro fue de 0,0939 a favor de TF-IDF, con un intervalo del 95 % de [0,0720; 0,1135]. Como el intervalo no incluye el cero, los resultados proporcionan evidencia de una diferencia favorable a TF-IDF.
 
-También se compararon Word2Vec + SVM y la red neuronal PyTorch. En este caso, la diferencia de F1-macro fue de 0,0082 a favor de PyTorch, con un intervalo del 95 % de [-0,0105; 0,0274].
+También se compararon Word2Vec + SVM y la red neuronal PyTorch. En este caso, la diferencia de F1-macro fue de 0,0185 a favor de PyTorch, con un intervalo del 95 % de [−0,0034; 0,0388].
 
 Como este último intervalo incluye el cero, no se dispone de evidencia suficiente para afirmar que la diferencia observada entre ambos modelos sea consistente.
 
@@ -303,7 +303,7 @@ Los resultados obtenidos mediante F1-macro fueron los siguientes:
 
 | Representación | F1-macro nivel 1 | F1-macro nivel 2 |
 |---|---:|---:|
-| TF-IDF + SVM | 0,6286 | 0,4127 |
+| TF-IDF + SVM | 0,6272 | 0,4103 |
 | Word2Vec + SVM | 0,5491 | 0,2922 |
 | DistilBERT congelado + SVM | 0,5874 | 0,2601 |
 
@@ -359,31 +359,31 @@ Los resultados de los tres modelos seleccionados fueron los siguientes:
 
 | Modelo | Accuracy validación | F1-macro validación | Accuracy prueba | F1-macro prueba |
 |---|---:|---:|---:|---:|
-| Solo texto | 0,5371 | 0,4127 | 0,5281 | 0,4072 |
+| Solo texto | 0,5356 | 0,4103 | 0,5298 | 0,4100 |
 | Solo metadatos | 0,1466 | 0,0223 | 0,1471 | 0,0214 |
-| Texto + metadatos | 0,5365 | 0,4123 | 0,5276 | 0,4069 |
+| Texto + metadatos | 0,5353 | 0,4105 | 0,5288 | 0,4090 |
 
 ![Comparación del F1-macro entre texto, metadatos y modelo combinado](graficas/grafica_extension_f1.png)
 
 Los resultados muestran que el texto proporciona mucha más información útil para clasificar los proyectos que los metadatos administrativos.
 
-El modelo basado únicamente en metadatos obtuvo un F1-macro de 0,0214 en prueba, mientras que el basado en texto alcanzó 0,4072.
+El modelo basado únicamente en metadatos obtuvo un F1-macro de 0,0214 en prueba, mientras que el basado en texto alcanzó 0,4100.
 
-Al combinar ambas fuentes de información, se obtuvo un F1-macro de 0,4069, prácticamente idéntico al del modelo basado únicamente en texto.
+Al combinar ambas fuentes de información, se obtuvo un F1-macro de 0,4090, muy próximo pero ligeramente inferior al del modelo basado únicamente en texto.
 
 ### 5.5. Análisis de las diferencias
 
 Para estudiar el efecto de incorporar metadatos se compararon las predicciones de los modelos de texto y combinado sobre los 6.397 proyectos de prueba.
 
-El modelo de texto clasificó correctamente 3.378 proyectos, mientras que el modelo combinado acertó 3.375.
+El modelo de texto clasificó correctamente 3.389 proyectos, mientras que el modelo combinado acertó 3.383.
 
-Al incorporar los metadatos, 7 proyectos que antes se clasificaban incorrectamente pasaron a clasificarse correctamente. Sin embargo, otros 10 proyectos que antes se clasificaban correctamente pasaron a clasificarse incorrectamente.
+Al incorporar los metadatos, 3 proyectos que antes se clasificaban incorrectamente pasaron a clasificarse correctamente. Sin embargo, otros 9 proyectos que antes se clasificaban correctamente pasaron a clasificarse incorrectamente. El balance neto fue de 6 aciertos menos para el modelo combinado.
 
 También se realizó un análisis bootstrap pareado con 1.000 repeticiones.
 
-La diferencia de F1-macro entre el modelo combinado y el modelo de texto fue de −0,000303, con un intervalo bootstrap del 95 % comprendido entre −0,001277 y 0,000752.
+La diferencia de F1-macro entre el modelo combinado y el modelo de texto fue de −0,000934, con un intervalo bootstrap del 95 % comprendido entre −0,001629 y −0,000265.
 
-Como este intervalo incluye el valor cero, no se dispone de evidencia estadística suficiente para afirmar que añadir los metadatos produzca una mejora o un empeoramiento consistente del F1-macro.
+El intervalo de confianza no incluye el cero y sus dos límites son negativos. Por tanto, en esta comparación bootstrap pareada, añadir metadatos se asoció con una pequeña reducción del F1-macro. La magnitud de la diferencia es, no obstante, muy reducida desde el punto de vista práctico.
 
 ### 5.6. Conclusiones de la extensión
 
@@ -393,7 +393,7 @@ Aunque los metadatos permiten obtener cierta información sobre los proyectos, s
 
 Además, su incorporación al modelo TF-IDF + SVM no produjo una mejora apreciable del rendimiento.
 
-Por tanto, para este conjunto de datos y las configuraciones evaluadas, el modelo basado únicamente en texto ofrece resultados equivalentes o ligeramente superiores a los del modelo combinado, sin necesidad de incorporar información administrativa adicional.
+Por tanto, para este conjunto de datos y las configuraciones evaluadas, el modelo basado únicamente en texto ofrece un F1-macro ligeramente superior al del modelo combinado, sin necesidad de incorporar información administrativa adicional. Aunque la reducción observada al añadir metadatos es muy pequeña, el intervalo bootstrap pareado calculado en esta ejecución queda por debajo de cero.
 
 ## 6. Conclusiones generales y limitaciones
 
@@ -401,15 +401,15 @@ Por tanto, para este conjunto de datos y las configuraciones evaluadas, el model
 
 En este proyecto se han comparado diferentes técnicas de representación de texto y modelos de Machine Learning para clasificar proyectos de investigación del programa Horizonte 2020 según las categorías científicas de EuroSciVoc.
 
-Los experimentos realizados muestran que TF-IDF combinado con un SVM lineal fue la alternativa que obtuvo el mejor F1-macro, alcanzando un valor de 0,4072 sobre el conjunto de prueba. Este resultado demuestra que los métodos tradicionales de representación de texto siguen siendo competitivos en problemas de clasificación documental.
+Los experimentos realizados muestran que TF-IDF combinado con un SVM lineal fue la alternativa que obtuvo el mejor F1-macro, alcanzando un valor de 0,4100 sobre el conjunto de prueba. Este resultado demuestra que los métodos tradicionales de representación de texto siguen siendo competitivos en problemas de clasificación documental.
 
-Por otro lado, DistilBERT con fine-tuning consiguió el mayor accuracy, con un 55,56 % de aciertos. Sin embargo, su F1-macro fue inferior al de TF-IDF, lo que refleja la importancia de utilizar diferentes métricas cuando las categorías presentan una distribución desigual.
+Por otro lado, DistilBERT con fine-tuning consiguió el mayor accuracy, con un 55,54 % de aciertos. Sin embargo, su F1-macro fue inferior al de TF-IDF, lo que refleja la importancia de utilizar diferentes métricas cuando las categorías presentan una distribución desigual.
 
 También se comprobó que el rendimiento mejora al clasificar los proyectos en las seis categorías generales de EuroSciVoc en lugar de utilizar las 39 categorías específicas. Esto pone de manifiesto la mayor dificultad de distinguir entre áreas científicas con un nivel de detalle elevado.
 
 El análisis de incertidumbre permitió estudiar la variabilidad de los resultados y comparar estadísticamente algunos de los modelos.
 
-Finalmente, la extensión mostró que los metadatos administrativos tienen una capacidad predictiva limitada frente al contenido de los resúmenes. Además, su incorporación al modelo de texto no produjo una mejora apreciable en el rendimiento.
+Finalmente, la extensión mostró que los metadatos administrativos tienen una capacidad predictiva limitada frente al contenido de los resúmenes. Además, su incorporación al modelo de texto no produjo una mejora apreciable en el rendimiento; en esta ejecución, el F1-macro disminuyó ligeramente.
 
 En conjunto, los resultados indican que la elección de la representación textual, el clasificador y la métrica de evaluación tiene una influencia importante en la calidad de la clasificación.
 
@@ -458,7 +458,7 @@ Para los experimentos con DistilBERT, especialmente el fine-tuning, se recomiend
 
 ### 7.2. Archivos necesarios
 
-El código principal se encuentra en el notebook [`ProyectoDatos_v3.ipynb`](ProyectoDatos_v3.ipynb).
+El código principal se encuentra en el notebook [`ProyectoDatos_v5.ipynb`](ProyectoDatos_v5.ipynb).
 
 Los datos originales se proporcionan mediante el archivo `H2020.zip`, que contiene:
 
@@ -481,6 +481,8 @@ Durante el desarrollo se incorporaron celdas para guardar y recuperar resultados
 Por tanto, al reanudar una sesión es necesario disponer de la copia de seguridad correspondiente. Si se realiza una ejecución continua desde el principio, las celdas de recuperación deben revisarse según el estado de los archivos y variables disponibles.
 
 La ejecución completa, especialmente la extracción de embeddings y el fine-tuning de DistilBERT, puede requerir tiempos de procesamiento elevados y recursos de GPU.
+
+La versión de referencia de esta entrega es `ProyectoDatos_v5.ipynb`. Los valores de las tablas y las conclusiones de este informe corresponden a los resultados guardados en esa ejecución. Algunas celdas de recuperación sirven para sesiones interrumpidas; para reproducir los experimentos desde cero es necesario disponer de los datos originales y ejecutar las etapas según sus dependencias, sin mezclar artefactos de ejecuciones distintas.
 
 ### 7.4. Resultados
 
